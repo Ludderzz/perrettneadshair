@@ -1,6 +1,5 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
-import { Sparkles, CheckCircle2, ArrowUpRight, Scissors } from 'lucide-react';
+import { ArrowUpRight, Scissors } from 'lucide-react';
 
 export function PhilosophyPage() {
   return (
