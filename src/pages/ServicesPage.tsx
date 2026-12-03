@@ -1,6 +1,6 @@
 import  { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Sparkles } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 
 export function ServicesPage() {
   const [activeTab, setActiveTab] = useState<'cut' | 'colour' | 'treatments'>('cut');
