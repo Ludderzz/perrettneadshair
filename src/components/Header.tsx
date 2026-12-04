@@ -25,7 +25,7 @@ export function Header() {
               Perrett Neads
             </span>
             <span className="text-[10px] uppercase tracking-[0.25em] text-[#C5A880] font-semibold -mt-1 font-mono">
-              Clevedon Studio
+              Hair & beauty
             </span>
           </div>
         </Link>
@@ -33,7 +33,7 @@ export function Header() {
         <nav className="hidden lg:flex items-center gap-10 text-xs font-medium uppercase tracking-[0.2em] text-[#121212]/70">
           <Link to="/" className="hover:text-[#121212] transition-colors">Home</Link>
           <Link to="/services" className="hover:text-[#121212] transition-colors">Services</Link>
-          <Link to="/philosophy" className="hover:text-[#121212] transition-colors">Philosophy</Link>
+          <Link to="/philosophy" className="hover:text-[#121212] transition-colors">About Us</Link>
           <Link to="/contact" className="hover:text-[#121212] transition-colors">Contact</Link>
         </nav>
 
@@ -73,7 +73,7 @@ export function Header() {
         <div className="lg:hidden absolute top-24 left-0 w-full bg-[#F7F4F0] border-b border-[#121212]/10 px-6 py-10 flex flex-col gap-6 shadow-2xl">
           <Link to="/" onClick={() => setMobileMenuOpen(false)} className="text-2xl font-serif">Home</Link>
           <Link to="/services" onClick={() => setMobileMenuOpen(false)} className="text-2xl font-serif">Services</Link>
-          <Link to="/philosophy" onClick={() => setMobileMenuOpen(false)} className="text-2xl font-serif">Philosophy</Link>
+          <Link to="/philosophy" onClick={() => setMobileMenuOpen(false)} className="text-2xl font-serif">About Us</Link>
           <Link to="/contact" onClick={() => setMobileMenuOpen(false)} className="text-2xl font-serif">Contact</Link>
 
           <div className="flex items-center justify-between bg-[#EAE6DF]/70 border border-[#121212]/10 px-4 py-3 text-[11px] font-mono uppercase tracking-[0.18em] text-[#121212]/75">

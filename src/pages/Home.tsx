@@ -1,83 +1,60 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Sparkles, ArrowUpRight, Scissors, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Scissors, ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import coverImg from '../assets/perrettscover.jpeg';
 
-interface TreatmentSlide {
+interface SalonSlide {
   title: string;
   price: string;
   description: string;
   footer: string;
 }
 
-const TREATMENT_SLIDES: TreatmentSlide[][] = [
+const SALON_SLIDES: SalonSlide[][] = [
   [
     {
-      title: 'Lash & Brow Rituals',
-      price: 'From £8',
+      title: 'Cut & Blow Dry',
+      price: 'From £51',
       description:
-        'Defined brows, lash lifts, tinting, and full classic, hybrid, American volume, or Russian extension sets.',
-      footer: 'Full sets, infills & waxing',
+        'Precision short or long cuts and blow drys tailored to natural movement, face shape, and everyday wear.',
+      footer: 'Stylist, Senior & Manager tiers',
+    },
+    {
+      title: 'Balayage & Colour',
+      price: 'From £65',
+      description:
+        'Dimensional balayage, full or half head foils, root retouches, and glossing toners for healthy shine.',
+      footer: '48h skin test required',
+    },
+    {
+      title: 'Lashes & Brows',
+      price: 'From £14',
+      description:
+        'Classic, hybrid, and Russian lash sets alongside lash lifts, brow lamination, tinting, and HD Brows.',
+      footer: 'Beauty by Eve · Full sets & infills',
+    },
+  ],
+  [
+    {
+      title: 'BIAB Nails & Pedicures',
+      price: 'From £18',
+      description:
+        'Strengthening BIAB manicures, gel toes, spa pedicures, and gentle removals finished with clean precision.',
+      footer: 'Beauty by Eve · Hands & feet',
     },
     {
       title: 'Facials & Massage',
       price: 'From £35',
       description:
-        'Restorative 60-minute facials alongside targeted back, neck, shoulder, hot stone, and full body massages.',
-      footer: 'Clevedon studio treatments',
+        'Restorative 60-minute facials alongside back, neck and shoulder, hot stone, and full body massages.',
+      footer: 'Beauty by Eve · Skin & body',
     },
     {
-      title: 'Nails & Pedicures',
-      price: 'From £15',
+      title: 'Styling & Hair Up',
+      price: 'From £43',
       description:
-        'BIAB manicures, gel toes, spa pedicures, and gentle gel removals finished with clean studio precision.',
-      footer: 'Hands & feet care',
-    },
-  ],
-  [
-    {
-      title: 'Russian & Volume Lashes',
-      price: 'From £70',
-      description:
-        'Lightweight, hand-fanned American volume and Russian lash sets tailored to your eye shape and density goals.',
-      footer: 'Infills available from £35',
-    },
-    {
-      title: 'Hot Stone Massage',
-      price: '£49',
-      description:
-        'Deep muscular relaxation using smooth heated stones to release tension and restore circulation.',
-      footer: 'Warm stone therapy',
-    },
-    {
-      title: 'Brow Lamination & HD',
-      price: 'From £32',
-      description:
-        'Structured brow lamination, precision tinting, and bespoke HD Brow shaping for fuller, lifted arches.',
-      footer: 'Brows & packages',
-    },
-  ],
-  [
-    {
-      title: 'BIAB Manicure',
-      price: '£40',
-      description:
-        'Strengthening builder-in-a-bottle overlay designed to support natural nail growth with a glossy finish.',
-      footer: 'Gel removal £15',
-    },
-    {
-      title: 'Spa Pedi & Gel',
-      price: '£29',
-      description:
-        'Complete foot soak, exfoliation, cuticle care, and long-wear gel polish for refreshed, polished feet.',
-      footer: 'Gel toes £18',
-    },
-    {
-      title: 'Precision Waxing',
-      price: 'From £8',
-      description:
-        'Gentle, thorough waxing across full leg, half leg, underarm, bikini, lip/chin, and eyebrow areas.',
-      footer: 'Smooth studio care',
+        'Smooth salon blow drys, shampoo and sets, occasion hair up, and tailored re-styles.',
+      footer: 'Hair Salon · Clevedon',
     },
   ],
 ];
@@ -86,7 +63,7 @@ export function Home() {
   const [slideIndex, setSlideIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
-  const totalSlides = TREATMENT_SLIDES.length;
+  const totalSlides = SALON_SLIDES.length;
 
   useEffect(() => {
     if (isPaused) return;
@@ -106,22 +83,22 @@ export function Home() {
 
   return (
     <div>
-      {/* Hero Section with Editorial Imagery */}
+      {/* Hero Section */}
       <section className="relative pt-12 pb-24 px-6 max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Main Editorial Copy */}
           <div className="lg:col-span-7 space-y-8">
             <div className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.25em] text-[#C5A880] font-semibold border border-[#C5A880]/30 px-3.5 py-1.5 font-mono">
-              <Sparkles size={12} /> Independent Studio in Clevedon
+              <Scissors size={12} /> Hair &amp; Beauty Salon in Clevedon
             </div>
 
             <h1 className="font-serif text-5xl sm:text-7xl lg:text-8xl tracking-tight leading-[0.98]">
-              Modern craft, <br />
+              Hair &amp; beauty, <br />
               <span className="italic font-light text-[#C5A880]">quietly elevated.</span>
             </h1>
 
             <p className="text-lg text-[#121212]/70 max-w-xl font-light leading-relaxed pt-2">
-              Perrett Neads delivers tailored studio care, lash and brow artistry, nails, and massage treatments in a calm, unhurried Clevedon setting.
+              Perrett Neads is an independent Clevedon hair and beauty salon offering precision cutting, bespoke colour, lashes, brows, nails, and massage under one roof.
             </p>
 
             <div className="flex flex-wrap items-center gap-4 pt-4">
@@ -129,43 +106,43 @@ export function Home() {
                 to="/services"
                 className="inline-flex items-center gap-2 bg-[#121212] text-[#F7F4F0] px-8 py-4 text-xs uppercase tracking-widest font-medium hover:bg-[#C5A880] transition-colors"
               >
-                <span>Explore Services</span>
+                <span>Price List</span>
                 <ArrowUpRight size={14} />
               </Link>
               <Link
                 to="/contact"
                 className="border border-[#121212]/20 text-[#121212] px-8 py-4 text-xs uppercase tracking-widest font-medium hover:border-[#121212] transition-colors"
               >
-                Get In Touch
+                Book Appointment
               </Link>
             </div>
           </div>
 
-          {/* Visual Image Grid / Hero Imagery */}
+          {/* Visual Image Grid */}
           <div className="lg:col-span-5 grid grid-cols-2 gap-4">
             <div className="space-y-4 pt-8">
               <div className="aspect-[3/4] overflow-hidden bg-[#EAE6DF] relative border border-[#121212]/10 shadow-lg">
                 <img
                   src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&q=80&w=800"
-                  alt="Salon Styling Work"
+                  alt="Perrett Neads hair and beauty salon in Clevedon"
                   className="w-full h-full object-cover grayscale contrast-125 hover:scale-105 transition-transform duration-700"
                 />
               </div>
               <div className="p-6 bg-[#121212] text-[#F7F4F0]">
                 <span className="text-[10px] uppercase tracking-[0.25em] text-[#C5A880] block font-mono">Clevedon</span>
-                <span className="font-serif text-lg">Bespoke Studio</span>
+                <span className="font-serif text-lg">Hair &amp; Beauty</span>
               </div>
             </div>
 
             <div className="space-y-4">
               <div className="p-6 bg-[#EAE6DF]/60 border border-[#121212]/10">
-                <span className="text-[10px] uppercase tracking-widest text-[#121212]/50 block font-mono">Focus</span>
-                <span className="font-serif text-base block mt-1">Lasting Craft</span>
+                <span className="text-[10px] uppercase tracking-widest text-[#121212]/50 block font-mono">Ethos</span>
+                <span className="font-serif text-base block mt-1">Unhurried Care</span>
               </div>
               <div className="aspect-[3/4] overflow-hidden bg-[#EAE6DF] relative border border-[#121212]/10 shadow-lg">
                 <img
                   src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&q=80&w=800"
-                  alt="Studio Beauty and Care"
+                  alt="Hair colour and beauty treatments at Perrett Neads"
                   className="w-full h-full object-cover grayscale contrast-125 hover:scale-105 transition-transform duration-700"
                 />
               </div>
@@ -173,28 +150,39 @@ export function Home() {
           </div>
         </div>
 
-        {/* Process Strip */}
-        <div className="mt-24 grid grid-cols-2 md:grid-cols-4 gap-px bg-[#121212]/10 border border-[#121212]/10">
-          <div className="bg-[#F7F4F0] p-6 space-y-1">
-            <span className="text-[10px] uppercase tracking-widest text-[#121212]/50 block font-mono">01 / Consult</span>
-            <span className="font-serif text-lg">In-Depth Analysis</span>
+        {/* Salon Pillar Strip */}
+        <div className="mt-24 pt-8 border-t border-[#121212]/10 grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-10">
+          <div className="border-t border-[#C5A880]/60 pt-4 space-y-1.5">
+            <span className="text-[10px] uppercase tracking-[0.25em] text-[#C5A880] block font-mono">
+              01 · Consult
+            </span>
+            <span className="font-serif text-xl text-[#121212] block">Tailored Advice</span>
           </div>
-          <div className="bg-[#F7F4F0] p-6 space-y-1">
-            <span className="text-[10px] uppercase tracking-widest text-[#121212]/50 block font-mono">02 / Prep</span>
-            <span className="font-serif text-lg">Tailored Setup</span>
+
+          <div className="border-t border-[#121212]/15 pt-4 space-y-1.5">
+            <span className="text-[10px] uppercase tracking-[0.25em] text-[#121212]/45 block font-mono">
+              02 · Hair
+            </span>
+            <span className="font-serif text-xl text-[#121212] block">Cut, Colour &amp; Tone</span>
           </div>
-          <div className="bg-[#F7F4F0] p-6 space-y-1">
-            <span className="text-[10px] uppercase tracking-widest text-[#121212]/50 block font-mono">03 / Craft</span>
-            <span className="font-serif text-lg">Precision Execution</span>
+
+          <div className="border-t border-[#121212]/15 pt-4 space-y-1.5">
+            <span className="text-[10px] uppercase tracking-[0.25em] text-[#121212]/45 block font-mono">
+              03 · Beauty
+            </span>
+            <span className="font-serif text-xl text-[#121212] block">Lashes, Nails &amp; Skin</span>
           </div>
-          <div className="bg-[#F7F4F0] p-6 space-y-1">
-            <span className="text-[10px] uppercase tracking-widest text-[#121212]/50 block font-mono">04 / Aftercare</span>
-            <span className="font-serif text-lg">Integrity First</span>
+
+          <div className="border-t border-[#121212]/15 pt-4 space-y-1.5">
+            <span className="text-[10px] uppercase tracking-[0.25em] text-[#121212]/45 block font-mono">
+              04 · Care
+            </span>
+            <span className="font-serif text-xl text-[#121212] block">Lasting Results</span>
           </div>
         </div>
       </section>
 
-      {/* Featured Treatments Slideshow Section */}
+      {/* Signature Hair & Beauty Slideshow */}
       <section
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
@@ -204,9 +192,9 @@ export function Home() {
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
             <div>
               <span className="text-[10px] uppercase tracking-[0.25em] text-[#C5A880] font-semibold block mb-3 font-mono">
-                Expertise
+                Salon Menu
               </span>
-              <h2 className="font-serif text-4xl md:text-5xl tracking-tight">Signature Treatments</h2>
+              <h2 className="font-serif text-4xl md:text-5xl tracking-tight">Hair &amp; Beauty</h2>
             </div>
 
             <div className="flex items-center gap-6">
@@ -214,7 +202,7 @@ export function Home() {
                 <button
                   type="button"
                   onClick={handlePrev}
-                  aria-label="Previous treatments"
+                  aria-label="Previous services"
                   className="w-10 h-10 border border-[#121212]/15 bg-[#F7F4F0] text-[#121212] flex items-center justify-center hover:bg-[#121212] hover:text-[#F7F4F0] transition-colors"
                 >
                   <ChevronLeft size={16} />
@@ -222,7 +210,7 @@ export function Home() {
                 <button
                   type="button"
                   onClick={handleNext}
-                  aria-label="Next treatments"
+                  aria-label="Next services"
                   className="w-10 h-10 border border-[#121212]/15 bg-[#F7F4F0] text-[#121212] flex items-center justify-center hover:bg-[#121212] hover:text-[#F7F4F0] transition-colors"
                 >
                   <ChevronRight size={16} />
@@ -233,7 +221,7 @@ export function Home() {
                 to="/services"
                 className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-medium text-[#121212] hover:text-[#C5A880] transition-colors"
               >
-                <span>View Full Menu</span>
+                <span>Full Price List</span>
                 <ArrowUpRight size={14} />
               </Link>
             </div>
@@ -245,7 +233,7 @@ export function Home() {
               className="flex transition-transform duration-700 ease-out"
               style={{ transform: `translateX(-${slideIndex * 100}%)` }}
             >
-              {TREATMENT_SLIDES.map((group, groupIdx) => (
+              {SALON_SLIDES.map((group, groupIdx) => (
                 <div
                   key={groupIdx}
                   className="w-full shrink-0 grid grid-cols-1 md:grid-cols-3 gap-8"
@@ -278,7 +266,7 @@ export function Home() {
               0{slideIndex + 1} / 0{totalSlides}
             </span>
             <div className="flex items-center gap-2">
-              {TREATMENT_SLIDES.map((_, idx) => (
+              {SALON_SLIDES.map((_, idx) => (
                 <button
                   key={idx}
                   type="button"
@@ -296,25 +284,25 @@ export function Home() {
         </div>
       </section>
 
-      {/* Philosophy Teaser */}
+      {/* Salon Ethos & Cover */}
       <section className="py-28 px-6 max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-6 space-y-6">
             <span className="text-[10px] uppercase tracking-[0.25em] text-[#C5A880] font-semibold font-mono">
-              Our Approach
+              Our Salon
             </span>
             <h2 className="font-serif text-4xl md:text-5xl tracking-tight leading-tight">
-              Care rooted in integrity and environment.
+              A family hair &amp; beauty salon built on care.
             </h2>
             <p className="text-[#121212]/80 font-light leading-relaxed">
-              We believe a studio should feel like a sanctuary rather than a rush. Based in Clevedon, Perrett Neads offers a calm, meticulous space where comfort and quality come first.
+              Located in Clevedon, Perrett Neads brings together experienced hairdressing and Beauty by Eve treatments in a relaxed, welcoming space where condition and detail always come first.
             </p>
             <div className="pt-2">
               <Link
                 to="/philosophy"
                 className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-medium text-[#121212] border-b border-[#121212]/30 pb-1 hover:border-[#121212] transition-colors"
               >
-                <span>Read Our Full Philosophy</span>
+                <span>Our Philosophy</span>
                 <ArrowUpRight size={14} />
               </Link>
             </div>
@@ -327,7 +315,7 @@ export function Home() {
                 Client Note
               </span>
               <blockquote className="font-serif text-xl md:text-2xl italic leading-snug mb-5 text-[#EAE6DF]">
-                "The most relaxed I've ever felt in a studio. The attention to detail with my treatments is unmatched."
+                "The most relaxed I've ever felt in a salon. The attention to detail with my colour, cut, and treatments is unmatched."
               </blockquote>
               <div className="text-xs uppercase tracking-widest text-[#C5A880] font-mono">
                 — Verified Client Review
@@ -339,12 +327,12 @@ export function Home() {
             <div className="w-full max-w-sm aspect-[4/3] overflow-hidden flex items-center justify-center">
               <img
                 src={coverImg}
-                alt="Perrett Neads Hair and Beauty Family Salon cover"
+                alt="Perrett Neads Hair and Beauty Family Salon Clevedon"
                 className="w-full h-full object-contain mix-blend-multiply"
               />
             </div>
             <span className="mt-4 text-[10px] uppercase tracking-[0.25em] font-mono text-[#121212]/55">
-              Clevedon Studio · Hair &amp; Beauty Family Salon
+              Clevedon · Hair &amp; Beauty Family Salon
             </span>
           </div>
         </div>
