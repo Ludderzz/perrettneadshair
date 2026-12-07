@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Scissors, ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import coverImg from '../assets/perrettscover.jpeg';
+import teamBannerImg from '../assets/team-banner-photoroom.png';
 
 interface SalonSlide {
   title: string;
@@ -118,33 +119,28 @@ export function Home() {
             </div>
           </div>
 
-          {/* Visual Image Grid */}
-          <div className="lg:col-span-5 grid grid-cols-2 gap-4">
-            <div className="space-y-4 pt-8">
-              <div className="aspect-[3/4] overflow-hidden bg-[#EAE6DF] relative border border-[#121212]/10 shadow-lg">
-                <img
-                  src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&q=80&w=800"
-                  alt="Perrett Neads hair and beauty salon in Clevedon"
-                  className="w-full h-full object-cover grayscale contrast-125 hover:scale-105 transition-transform duration-700"
-                />
-              </div>
-              <div className="p-6 bg-[#121212] text-[#F7F4F0]">
-                <span className="text-[10px] uppercase tracking-[0.25em] text-[#C5A880] block font-mono">Clevedon</span>
-                <span className="font-serif text-lg">Hair &amp; Beauty</span>
-              </div>
+          {/* Right Column: Transparent Team Cutout */}
+          <div className="lg:col-span-5 space-y-4">
+            <div className="aspect-[16/10] overflow-hidden flex items-end justify-center">
+              <img
+                src={teamBannerImg}
+                alt="The Perrett Neads Hair and Beauty team in Clevedon"
+                className="w-full h-full object-contain object-bottom block"
+              />
             </div>
 
-            <div className="space-y-4">
-              <div className="p-6 bg-[#EAE6DF]/60 border border-[#121212]/10">
-                <span className="text-[10px] uppercase tracking-widest text-[#121212]/50 block font-mono">Ethos</span>
-                <span className="font-serif text-base block mt-1">Unhurried Care</span>
+            <div className="grid grid-cols-2 gap-4">
+              <div className="p-5 bg-[#121212] text-[#F7F4F0]">
+                <span className="text-[10px] uppercase tracking-[0.25em] text-[#C5A880] block font-mono">
+                  Clevedon
+                </span>
+                <span className="font-serif text-lg">Hair &amp; Beauty</span>
               </div>
-              <div className="aspect-[3/4] overflow-hidden bg-[#EAE6DF] relative border border-[#121212]/10 shadow-lg">
-                <img
-                  src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&q=80&w=800"
-                  alt="Hair colour and beauty treatments at Perrett Neads"
-                  className="w-full h-full object-cover grayscale contrast-125 hover:scale-105 transition-transform duration-700"
-                />
+              <div className="p-5 bg-[#EAE6DF]/60 border border-[#121212]/10">
+                <span className="text-[10px] uppercase tracking-widest text-[#121212]/50 block font-mono">
+                  Ethos
+                </span>
+                <span className="font-serif text-lg block">Unhurried Care</span>
               </div>
             </div>
           </div>
