@@ -6,6 +6,7 @@ import teamBannerImg from '../assets/perrettslogo.jpeg';
 import childSeatImg from '../assets/childseat.jpeg';
 import bottomOneImg from '../assets/imageforbottom1.jpeg';
 import bottomTwoImg from '../assets/imageforbottom2.jpeg';
+import firstPicForBottomImg from '../assets/onepicforthebottom.jpeg';
 import kaaralImg from '../assets/kaaral.jpeg';
 import kaesoImg from '../assets/kaeso.jpeg';
 
@@ -73,25 +74,33 @@ const SALON_SLIDES: SalonSlide[][] = [
 
 const SALON_GALLERY = [
   {
-    src: childSeatImg,
-    alt: 'Children’s car styling chair at Perrett Neads Hair and Beauty in Clevedon',
-    tag: '01 · Little Clients',
-    caption: 'Dedicated styling seats made for comfortable, stress-free children’s cuts.',
+    src: firstPicForBottomImg,
+    alt: 'Inside Perrett Neads Hair and Beauty salon in Clevedon',
+    tag: '01 · The Salon',
+    caption: 'A calm, welcoming environment in the heart of Clevedon.',
     frameClass: 'aspect-[3/4]',
     imgClass: 'object-cover object-center',
   },
   {
     src: bottomOneImg,
-    alt: 'Treatment space inside Perrett Neads Hair and Beauty Clevedon',
+    alt: 'Treatment bed and space inside Perrett Neads Hair and Beauty Clevedon',
     tag: '02 · Treatment Room',
     caption: 'Calm treatment space designed for unhurried beauty and relaxation appointments.',
     frameClass: 'aspect-[3/4]',
     imgClass: 'object-cover object-[50%_20%]',
   },
   {
+    src: childSeatImg,
+    alt: 'Children’s car styling chair at Perrett Neads Hair and Beauty in Clevedon',
+    tag: '03 · Little Clients',
+    caption: 'Dedicated styling seats made for comfortable, stress-free children’s cuts.',
+    frameClass: 'aspect-[3/4]',
+    imgClass: 'object-cover object-center',
+  },
+  {
     src: bottomTwoImg,
     alt: 'Lounge and waiting seating inside Perrett Neads Clevedon',
-    tag: '03 · Salon Lounge',
+    tag: '04 · Salon Lounge',
     caption: 'A relaxed, comfortable seating area for everyone visiting the salon.',
     frameClass: 'aspect-[3/4]',
     imgClass: 'object-cover object-[50%_35%]',
@@ -443,11 +452,9 @@ export function Home() {
                 Thoughtful details throughout.
               </h3>
             </div>
-
-
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {SALON_GALLERY.map((photo) => (
               <figure
                 key={photo.tag}
