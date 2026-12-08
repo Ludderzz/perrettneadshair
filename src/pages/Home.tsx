@@ -3,17 +3,17 @@ import { Link } from 'react-router-dom';
 import { Scissors, ArrowUpRight, ChevronLeft, ChevronRight, Star, Gift } from 'lucide-react';
 import coverImg from '../assets/perrettscover.jpeg';
 import teamBannerImg from '../assets/perrettslogo.jpeg';
-import childSeat1Img from '../assets/childseat.png';
-import childSeat2Img from '../assets/childseat2.png';
-import childSeat3Img from '../assets/childseat3.png';
+import childSeatImg from '../assets/childseat.jpeg';
+import bottomOneImg from '../assets/imageforbottom1.jpeg';
+import bottomTwoImg from '../assets/imageforbottom2.jpeg';
 import kaaralImg from '../assets/kaaral.jpeg';
 import kaesoImg from '../assets/kaeso.jpeg';
 
 const GIFT_CARD_URL =
   'https://s-iq.co/BookingPortal/dist/?salonid=3ffc3edc-965a-4028-b9e9-78d0b9a7c07a&tab=giftcards';
 
-  const BOOKAPPOINT = 
-  'https://s-iq.co/BookingPortal/dist/?salonid=3ffc3edc-965a-4028-b9e9-78d0b9a7c07a&tab=book'
+const BOOKAPPOINT =
+  'https://s-iq.co/BookingPortal/dist/?salonid=3ffc3edc-965a-4028-b9e9-78d0b9a7c07a&tab=book';
 
 interface SalonSlide {
   title: string;
@@ -73,22 +73,28 @@ const SALON_SLIDES: SalonSlide[][] = [
 
 const SALON_GALLERY = [
   {
-    src: childSeat1Img,
-    alt: 'Children’s styling seat at Perrett Neads Hair and Beauty in Clevedon',
+    src: childSeatImg,
+    alt: 'Children’s car styling chair at Perrett Neads Hair and Beauty in Clevedon',
     tag: '01 · Little Clients',
     caption: 'Dedicated styling seats made for comfortable, stress-free children’s cuts.',
+    frameClass: 'aspect-[3/4]',
+    imgClass: 'object-cover object-center',
   },
   {
-    src: childSeat2Img,
-    alt: 'Salon seating at Perrett Neads Clevedon',
-    tag: '02 · Welcoming Space',
-    caption: 'A relaxed, comfortable space for everyone visiting the salon.',
+    src: bottomOneImg,
+    alt: 'Treatment space inside Perrett Neads Hair and Beauty Clevedon',
+    tag: '02 · Treatment Room',
+    caption: 'Calm treatment space designed for unhurried beauty and relaxation appointments.',
+    frameClass: 'aspect-[3/4]',
+    imgClass: 'object-cover object-[50%_20%]',
   },
   {
-    src: childSeat3Img,
-    alt: 'Child hairdressing chair inside Perrett Neads Clevedon',
-    tag: '03 · First Haircuts',
-    caption: 'Gentle, unhurried appointments from first trims through to school cuts.',
+    src: bottomTwoImg,
+    alt: 'Lounge and waiting seating inside Perrett Neads Clevedon',
+    tag: '03 · Salon Lounge',
+    caption: 'A relaxed, comfortable seating area for everyone visiting the salon.',
+    frameClass: 'aspect-[3/4]',
+    imgClass: 'object-cover object-[50%_35%]',
   },
 ];
 
@@ -144,7 +150,7 @@ export function Home() {
               </Link>
               <a
                 href={BOOKAPPOINT}
-                target='_blank'
+                target="_blank"
                 rel="noopener noreferrer"
                 className="border border-[#121212]/20 text-[#121212] px-8 py-4 text-xs uppercase tracking-widest font-medium hover:border-[#121212] transition-colors"
               >
@@ -453,11 +459,11 @@ export function Home() {
                 key={photo.tag}
                 className="bg-[#EAE6DF]/55 border border-[#121212]/10 overflow-hidden flex flex-col justify-between group"
               >
-                <div className="aspect-[4/3] overflow-hidden bg-[#EAE6DF]">
+                <div className={`${photo.frameClass} overflow-hidden bg-[#EAE6DF]`}>
                   <img
                     src={photo.src}
                     alt={photo.alt}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    className={`w-full h-full ${photo.imgClass} group-hover:scale-105 transition-transform duration-700`}
                   />
                 </div>
                 <figcaption className="p-5 space-y-1.5 border-t border-[#121212]/10 bg-[#F7F4F0]">
