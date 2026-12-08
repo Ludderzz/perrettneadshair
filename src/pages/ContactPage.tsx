@@ -5,7 +5,7 @@ import { MapPin, Mail, ArrowUpRight, MessageCircle, ExternalLink, Check, Phone }
 const FACEBOOK_PAGE_ID = '61555605583551';
 const FACEBOOK_PAGE_URL = `https://www.facebook.com/${FACEBOOK_PAGE_ID}`;
 const SALON_EMAIL = 'perrettneadshair@outlook.com';
-const BOOKING_URL = 'https://s-iq.co/BookingPortal/dist/?salonid=3ffc3edc-965a-4028-b9e9-78d0b9a7c07a';
+const BOOKING_URL = 'https://s-iq.co/BookingPortal/dist/?salonid=3ffc3edc-965a-4028-b9e9-78d0b9a7c07a&tab=book';
 const PHONENUMBER = '01275 876600'
 
 const ENQUIRY_TOPICS = [
