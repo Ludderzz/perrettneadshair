@@ -159,7 +159,7 @@ export function Footer() {
             <div className="space-y-3 text-sm text-[#EAE6DF]/80 font-light">
               <p className="flex items-center gap-3">
                 <MapPin size={16} className="text-[#C5A880] shrink-0" />
-                Clevedon, North Somerset, UK
+                Unit 3, Neads Court, Knowles Rd, Clevedon BS21 7XS
               </p>
             </div>
             <div className="flex items-center gap-6 pt-2 text-xs uppercase tracking-widest text-[#EAE6DF]/60 font-mono">

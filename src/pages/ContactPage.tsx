@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
-import { MapPin, Mail, ArrowUpRight, MessageCircle, ExternalLink, Check } from 'lucide-react';
+import { MapPin, Mail, ArrowUpRight, MessageCircle, ExternalLink, Check, Phone } from 'lucide-react';
 
 // Replace with the salon's Facebook Page username or numeric ID (e.g. 'perrettneadshairandbeauty')
 const FACEBOOK_PAGE_ID = '61555605583551';
 const FACEBOOK_PAGE_URL = `https://www.facebook.com/${FACEBOOK_PAGE_ID}`;
 const SALON_EMAIL = 'perrettneadshair@outlook.com';
 const BOOKING_URL = 'https://s-iq.co/BookingPortal/dist/?salonid=3ffc3edc-965a-4028-b9e9-78d0b9a7c07a';
+const PHONENUMBER = '01275 876600'
 
 const ENQUIRY_TOPICS = [
   'General Enquiry',
@@ -208,6 +209,15 @@ export function ContactPage() {
                   {SALON_EMAIL}
                 </a>
               </div>
+                <div className="flex items-center gap-4">
+                  <Phone size={18} className="text-[#C5A880] shrink-0" />
+                  <a
+                    href={`tel:${PHONENUMBER.replace(/\s+/g, '')}`}
+                    className="text-xs font-mono hover:text-[#C5A880] transition-colors"
+                  >
+                    {PHONENUMBER}
+                  </a>
+                </div>
 
               <div className="flex items-center gap-4">
                 <MessageCircle size={18} className="text-[#C5A880] shrink-0" />
