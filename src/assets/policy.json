@@ -38,19 +38,7 @@
         "The purpose of booking fees is to protect your appointment and the allocated team member from financial losses."
       ]
     },
-    {
-      "id": "deposits",
-      "title": "Deposits Policy",
-      "updated": "Clevedon Studio",
-      "paragraphs": [
-        "Deposits will be taken for any hairdressing service appointment.",
-        "A deposit amount of 30% will need to be paid upon booking online, by phone, or at a consultation appointment within the salon.",
-        "Deposits are NON-REFUNDABLE.",
-        "Your deposit can be transferred to the next large appointment you wish to book.",
-        "The deposit will be deducted from the total final bill at the end of your hair service appointment.",
-        "The purpose of deposits is to protect your appointment and the allocated team member from financial losses."
-      ]
-    },
+  
     {
       "id": "cancellation",
       "title": "Cancellation Policy",

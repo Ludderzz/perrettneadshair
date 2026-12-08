@@ -7,6 +7,7 @@ type MainGroup = 'all' | 'hair' | 'beauty';
 type SubCategory =
   | 'all'
   | 'hair-cutting'
+  | 'child-cuts'
   | 'hair-styling'
   | 'hair-colouring'
   | 'hair-extensions'
@@ -20,6 +21,7 @@ interface TierPrices {
   stylist?: number | null;
   seniorStylist?: number | null;
   salonManager?: number | null;
+  priceLabel?: string;
 }
 
 interface ServiceItem {
@@ -31,11 +33,11 @@ interface ServiceItem {
   category: Exclude<SubCategory, 'all'>;
 }
 
-function formatPrice(value?: number | null): string {
+function formatPrice(value?: number | null, fallbackLabel?: string): string {
   if (typeof value === 'number' && !Number.isNaN(value)) {
     return `£${value}`;
   }
-  return 'Quote';
+  return fallbackLabel ?? 'Quote';
 }
 
 const SERVICES: ServiceItem[] = [
@@ -48,6 +50,18 @@ const SERVICES: ServiceItem[] = [
   { name: 'Dry Cut', tiers: { stylist: 40, seniorStylist: 43, salonManager: 49 }, group: 'hair', category: 'hair-cutting' },
   { name: 'Cut, Shampoo & Set', tiers: { stylist: 50, seniorStylist: 53, salonManager: 56 }, group: 'hair', category: 'hair-cutting' },
   { name: 'Fringe Trim', tiers: { stylist: 6, seniorStylist: 6, salonManager: 6 }, group: 'hair', category: 'hair-cutting' },
+
+  // Hair — Child Cuts
+  { name: 'Dry Cut (0–4 Years)', tiers: { stylist: 20, seniorStylist: 20, salonManager: 20 }, group: 'hair', category: 'child-cuts' },
+  { name: 'Dry Cut (5–12 Years)', tiers: { stylist: 25, seniorStylist: 25, salonManager: 25 }, group: 'hair', category: 'child-cuts' },
+  {
+    name: 'Wash, Blowdry, Plaits, Curling & Straightening',
+    tiers: { stylist: null, seniorStylist: null, salonManager: null, priceLabel: 'Extra £15' },
+    note: 'Add-on',
+    group: 'hair',
+    category: 'child-cuts',
+  },
+  { name: 'Hair Tinsel (6 Strands)', tiers: { stylist: 15, seniorStylist: 15, salonManager: 15 }, group: 'hair', category: 'child-cuts' },
 
   // Hair — Styling
   { name: 'Blow Dry (Short)', tiers: { stylist: 43, seniorStylist: 46, salonManager: 49 }, group: 'hair', category: 'hair-styling' },
@@ -121,6 +135,7 @@ const SUB_CATEGORIES: {
   title: string;
 }[] = [
   { key: 'hair-cutting', group: 'hair', label: 'Cut & Finish', title: 'Cut & Finish' },
+  { key: 'child-cuts', group: 'hair', label: 'Child Cuts', title: 'Child Cuts' },
   { key: 'hair-styling', group: 'hair', label: 'Styling', title: 'Styling' },
   { key: 'hair-colouring', group: 'hair', label: 'Colouring', title: 'Colouring' },
   { key: 'hair-extensions', group: 'hair', label: 'Extensions', title: 'Hair Extensions' },
@@ -190,7 +205,7 @@ function ServiceSection({
                     Stylist
                   </span>
                   <span className="font-serif text-base text-[#121212]/85">
-                    {formatPrice(item.tiers.stylist)}
+                    {formatPrice(item.tiers.stylist, item.tiers.priceLabel)}
                   </span>
                 </div>
                 <div>
@@ -198,7 +213,7 @@ function ServiceSection({
                     Senior
                   </span>
                   <span className="font-serif text-base text-[#121212]/85">
-                    {formatPrice(item.tiers.seniorStylist)}
+                    {formatPrice(item.tiers.seniorStylist, item.tiers.priceLabel)}
                   </span>
                 </div>
                 <div>
@@ -206,7 +221,7 @@ function ServiceSection({
                     Manager
                   </span>
                   <span className="font-serif text-base text-[#C5A880] font-medium">
-                    {formatPrice(item.tiers.salonManager)}
+                    {formatPrice(item.tiers.salonManager, item.tiers.priceLabel)}
                   </span>
                 </div>
               </div>
@@ -258,7 +273,7 @@ export function ServicesPage() {
       {/* Minimal Header */}
       <div className="max-w-2xl mb-12 space-y-3">
         <span className="text-[10px] uppercase tracking-[0.25em] text-[#C5A880] font-semibold font-mono block">
-          Clevedon Studio · Menu
+          Clevedon Salon · Menu
         </span>
         <h1 className="font-serif text-4xl sm:text-6xl tracking-tight text-[#121212]">
           Services &amp; Pricing
