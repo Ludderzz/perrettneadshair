@@ -122,7 +122,7 @@ export function ContactPage() {
               <div className="flex items-start gap-4">
                 <MapPin size={18} className="text-[#C5A880] shrink-0 mt-1" />
                 <div>
-                  <p className="font-medium text-white">Our Studio</p>
+                  <p className="font-medium text-white">Our Salon</p>
                   <p className="text-xs text-[#EAE6DF]/60 mt-0.5">unit 2, Speedwell Estate Neads court, Knowles Rd, Clevedon BS21 7XS</p>
                 </div>
               </div>
