@@ -2,20 +2,24 @@ import React, { useState } from 'react';
 import { MapPin, Mail, ArrowUpRight, MessageCircle, ExternalLink, Check } from 'lucide-react';
 
 // Replace with the salon's Facebook Page username or numeric ID (e.g. 'perrettneadshairandbeauty')
-const FACEBOOK_PAGE_ID = 'perrettneadshairandbeauty';
+const FACEBOOK_PAGE_ID = '61555605583551';
 const FACEBOOK_PAGE_URL = `https://www.facebook.com/${FACEBOOK_PAGE_ID}`;
+const SALON_EMAIL = 'perrettneadshair@outlook.com';
 const BOOKING_URL = 'https://s-iq.co/BookingPortal/dist/?salonid=3ffc3edc-965a-4028-b9e9-78d0b9a7c07a';
 
 const ENQUIRY_TOPICS = [
   'General Enquiry',
   'Colour & Balayage Consultation',
   'Cut & Restyle Advice',
-  'Beauty by Eve (Lashes, Brows & Nails)',
+  'Beauty (Lashes, Brows & Nails)',
   'Facials & Massage',
   'Bridal / Occasion Hair',
 ];
 
+type ContactMethod = 'email' | 'messenger';
+
 export function ContactPage() {
+  const [method, setMethod] = useState<ContactMethod>('email');
   const [formData, setFormData] = useState({
     name: '',
     topic: ENQUIRY_TOPICS[0],
@@ -23,10 +27,8 @@ export function ContactPage() {
   });
   const [copied, setCopied] = useState(false);
 
-  const handleFacebookSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-
-    const text = [
+  const buildFormattedMessage = () =>
+    [
       `Hi Perrett Neads Hair & Beauty,`,
       ``,
       `Name: ${formData.name}`,
@@ -36,13 +38,27 @@ export function ContactPage() {
       .filter(Boolean)
       .join('\n');
 
-    // Copy to clipboard as a fallback in case Messenger prompts for login first
+  const copyMessageToClipboard = async (text: string) => {
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);
       setTimeout(() => setCopied(false), 4000);
     } catch {
       // Ignore clipboard errors if blocked by browser permissions
+    }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const text = buildFormattedMessage();
+
+    await copyMessageToClipboard(text);
+
+    if (method === 'email') {
+      const subject = encodeURIComponent(`${formData.topic} — ${formData.name}`);
+      const body = encodeURIComponent(text);
+      window.location.href = `mailto:${SALON_EMAIL}?subject=${subject}&body=${body}`;
+      return;
     }
 
     const messengerUrl = `https://m.me/${FACEBOOK_PAGE_ID}?text=${encodeURIComponent(text)}`;
@@ -59,17 +75,41 @@ export function ContactPage() {
           Contact &amp; Enquiries
         </h1>
         <p className="text-lg text-[#121212]/70 font-light leading-relaxed">
-          Message our Clevedon salon directly on Facebook Messenger for consultations and enquiries, or book your appointment online.
+          Send an email or message our Clevedon salon on Facebook Messenger for consultations and enquiries, or book your appointment online.
         </p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
         <div className="lg:col-span-7 bg-[#EAE6DF]/30 p-8 md:p-12 border border-[#121212]/10">
-          <div className="flex items-center justify-between gap-2 text-xs uppercase font-mono tracking-widest text-[#121212]/50 mb-8 pb-6 border-b border-[#121212]/10">
-            <div className="flex items-center gap-2">
-              <MessageCircle size={14} className="text-[#C5A880]" />
-              <span className="text-[#121212] font-semibold">Direct Facebook Message</span>
+          <div className="flex flex-wrap items-center justify-between gap-4 text-xs uppercase font-mono tracking-widest text-[#121212]/50 mb-8 pb-6 border-b border-[#121212]/10">
+            <div className="inline-flex border border-[#121212]/15 bg-[#F7F4F0] p-1">
+              <button
+                type="button"
+                onClick={() => setMethod('email')}
+                className={`inline-flex items-center gap-2 px-3.5 py-2 text-[10px] font-mono uppercase tracking-widest transition-colors ${
+                  method === 'email'
+                    ? 'bg-[#121212] text-[#F7F4F0]'
+                    : 'text-[#121212]/70 hover:text-[#121212]'
+                }`}
+              >
+                <Mail size={13} className={method === 'email' ? 'text-[#C5A880]' : ''} />
+                <span>Send Email</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setMethod('messenger')}
+                className={`inline-flex items-center gap-2 px-3.5 py-2 text-[10px] font-mono uppercase tracking-widest transition-colors ${
+                  method === 'messenger'
+                    ? 'bg-[#121212] text-[#F7F4F0]'
+                    : 'text-[#121212]/70 hover:text-[#121212]'
+                }`}
+              >
+                <MessageCircle size={13} className={method === 'messenger' ? 'text-[#C5A880]' : ''} />
+                <span>Messenger</span>
+              </button>
             </div>
+
             {copied && (
               <span className="inline-flex items-center gap-1 text-[10px] text-[#C5A880]">
                 <Check size={12} /> Copied to clipboard
@@ -77,7 +117,7 @@ export function ContactPage() {
             )}
           </div>
 
-          <form onSubmit={handleFacebookSubmit} className="space-y-6">
+          <form onSubmit={handleSubmit} className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2">
                 <label className="text-[10px] uppercase tracking-[0.2em] font-mono text-[#121212]/70 block">
@@ -129,8 +169,17 @@ export function ContactPage() {
               type="submit"
               className="w-full bg-[#121212] text-[#F7F4F0] py-4 text-xs uppercase tracking-[0.25em] font-medium hover:bg-[#C5A880] transition-colors flex items-center justify-center gap-2"
             >
-              <MessageCircle size={15} />
-              <span>Send via Facebook Messenger</span>
+              {method === 'email' ? (
+                <>
+                  <Mail size={15} />
+                  <span>Send via Email</span>
+                </>
+              ) : (
+                <>
+                  <MessageCircle size={15} />
+                  <span>Send via Facebook Messenger</span>
+                </>
+              )}
               <ArrowUpRight size={14} />
             </button>
           </form>
@@ -145,7 +194,7 @@ export function ContactPage() {
                 <div>
                   <p className="font-medium text-white">Our Salon</p>
                   <p className="text-xs text-[#EAE6DF]/60 mt-0.5">
-                    Unit 3, Speedwell Estate, Neads Court, Knowles Rd, Clevedon BS21 7XS
+                    Unit 3, Neads Court, Knowles Rd, Clevedon BS21 7XS
                   </p>
                 </div>
               </div>
@@ -153,10 +202,10 @@ export function ContactPage() {
               <div className="flex items-center gap-4">
                 <Mail size={18} className="text-[#C5A880] shrink-0" />
                 <a
-                  href="mailto:perrettneadshair@outlook.com"
+                  href={`mailto:${SALON_EMAIL}`}
                   className="text-xs font-mono hover:text-[#C5A880] transition-colors"
                 >
-                  perrettneadshair@outlook.com
+                  {SALON_EMAIL}
                 </a>
               </div>
 

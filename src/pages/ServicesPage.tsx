@@ -90,19 +90,19 @@ const SERVICES: ServiceItem[] = [
   // Hair — Extensions
   { name: 'Beauty Works Tape, Stick Tips & Nanobonds', tiers: { stylist: null, seniorStylist: null, salonManager: null }, note: 'By consultation', group: 'hair', category: 'hair-extensions' },
 
-  // Beauty by Eve — Facials & Massage
+  // Beauty — Facials & Massage
   { name: 'Facial (60 mins)', price: '£35', group: 'beauty', category: 'facials-massage' },
   { name: 'Back, Neck & Shoulder Massage', price: '£40', group: 'beauty', category: 'facials-massage' },
   { name: 'Hot Stone Massage', price: '£49', group: 'beauty', category: 'facials-massage' },
   { name: 'Full Body Massage', price: '£55', group: 'beauty', category: 'facials-massage' },
 
-  // Beauty by Eve — Brows & Lash Lift
+  // Beauty — Brows & Lash Lift
   { name: 'Brow Tint & Wax', price: '£14', group: 'beauty', category: 'brows-lashes' },
   { name: 'Lash Lift & Tint', price: '£30', group: 'beauty', category: 'brows-lashes' },
   { name: 'Brow Lamination & Tint', price: '£32', group: 'beauty', category: 'brows-lashes' },
   { name: 'HD Brows', price: '£35', group: 'beauty', category: 'brows-lashes' },
 
-  // Beauty by Eve — Eyelash Extensions
+  // Beauty — Eyelash Extensions
   { name: 'Individual Classic — Full Set', price: '£50', group: 'beauty', category: 'extensions' },
   { name: 'Hybrid — Full Set', price: '£65', group: 'beauty', category: 'extensions' },
   { name: 'American Volume — Full Set', price: '£70', group: 'beauty', category: 'extensions' },
@@ -113,13 +113,13 @@ const SERVICES: ServiceItem[] = [
   { name: 'Russian Volume — Infill', price: '£40', group: 'beauty', category: 'extensions' },
   { name: 'Lash Extension Removal', price: '£18', group: 'beauty', category: 'extensions' },
 
-  // Beauty by Eve — Nails & Pedicures
+  // Beauty — Nails & Pedicures
   { name: 'BIAB Manicure', price: '£40', group: 'beauty', category: 'nails-pedicures' },
   { name: 'Gel Removal', price: '£15', group: 'beauty', category: 'nails-pedicures' },
   { name: 'Spa Pedi & Gel', price: '£29', group: 'beauty', category: 'nails-pedicures' },
   { name: 'Gel Toes', price: '£18', group: 'beauty', category: 'nails-pedicures' },
 
-  // Beauty by Eve — Waxing
+  // Beauty — Waxing
   { name: 'Eyebrow', price: '£8', group: 'beauty', category: 'waxing' },
   { name: 'Lip / Chin', price: '£12', group: 'beauty', category: 'waxing' },
   { name: 'Underarm', price: '£13', group: 'beauty', category: 'waxing' },
@@ -279,7 +279,7 @@ export function ServicesPage() {
           Services &amp; Pricing
         </h1>
         <p className="text-base text-[#121212]/65 font-light leading-relaxed">
-          Hair prices are guide starting prices across Stylist, Senior Stylist, and Salon Manager tiers, alongside Beauty by Eve treatments.
+          Hair prices are guide starting prices across Stylist, Senior Stylist, and Salon Manager tiers, alongside Beauty treatments.
         </p>
       </div>
 
@@ -292,7 +292,7 @@ export function ServicesPage() {
               [
                 { key: 'all', label: 'All' },
                 { key: 'hair', label: 'Hair' },
-                { key: 'beauty', label: 'Beauty by Eve' },
+                { key: 'beauty', label: 'Beauty' },
               ] as { key: MainGroup; label: string }[]
             ).map((tab) => (
               <button
@@ -375,7 +375,7 @@ export function ServicesPage() {
             <ServiceSection
               key={section.key}
               title={section.title}
-              badge={mainGroup === 'all' && section.group === 'beauty' ? 'Beauty by Eve' : undefined}
+              badge={mainGroup === 'all' && section.group === 'beauty' ? 'Beauty' : undefined}
               items={filteredServices.filter((s) => s.category === section.key)}
             />
           ))}

@@ -1,8 +1,16 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Scissors, ArrowUpRight, ChevronLeft, ChevronRight, Star } from 'lucide-react';
+import { Scissors, ArrowUpRight, ChevronLeft, ChevronRight, Star, Gift } from 'lucide-react';
 import coverImg from '../assets/perrettscover.jpeg';
-import teamBannerImg from '../assets/bgremovedlogo.png';
+import teamBannerImg from '../assets/perrettslogo.jpeg';
+import childSeat1Img from '../assets/childseat.png';
+import childSeat2Img from '../assets/childseat2.png';
+import childSeat3Img from '../assets/childseat3.png';
+import kaaralImg from '../assets/kaaral.jpeg';
+import kaesoImg from '../assets/kaeso.jpeg';
+
+const GIFT_CARD_URL =
+  'https://s-iq.co/BookingPortal/dist/?salonid=3ffc3edc-965a-4028-b9e9-78d0b9a7c07a&tab=giftcards';
 
 interface SalonSlide {
   title: string;
@@ -32,7 +40,7 @@ const SALON_SLIDES: SalonSlide[][] = [
       price: 'From £14',
       description:
         'Classic, hybrid, and Russian lash sets alongside lash lifts, brow lamination, tinting, and HD Brows.',
-      footer: 'Beauty by Eve · Full sets & infills',
+      footer: 'Beauty · Full sets & infills',
     },
   ],
   [
@@ -41,14 +49,14 @@ const SALON_SLIDES: SalonSlide[][] = [
       price: 'From £18',
       description:
         'Strengthening BIAB manicures, gel toes, spa pedicures, and gentle removals finished with clean precision.',
-      footer: 'Beauty by Eve · Hands & feet',
+      footer: 'Beauty · Hands & feet',
     },
     {
       title: 'Facials & Massage',
       price: 'From £35',
       description:
         'Restorative 60-minute facials alongside back, neck and shoulder, hot stone, and full body massages.',
-      footer: 'Beauty by Eve · Skin & body',
+      footer: 'Beauty · Skin & body',
     },
     {
       title: 'Styling & Hair Up',
@@ -58,6 +66,27 @@ const SALON_SLIDES: SalonSlide[][] = [
       footer: 'Hair Salon · Clevedon',
     },
   ],
+];
+
+const SALON_GALLERY = [
+  {
+    src: childSeat1Img,
+    alt: 'Children’s styling seat at Perrett Neads Hair and Beauty in Clevedon',
+    tag: '01 · Little Clients',
+    caption: 'Dedicated styling seats made for comfortable, stress-free children’s cuts.',
+  },
+  {
+    src: childSeat2Img,
+    alt: 'Salon seating at Perrett Neads Clevedon',
+    tag: '02 · Welcoming Space',
+    caption: 'A relaxed, comfortable space for everyone visiting the salon.',
+  },
+  {
+    src: childSeat3Img,
+    alt: 'Child hairdressing chair inside Perrett Neads Clevedon',
+    tag: '03 · First Haircuts',
+    caption: 'Gentle, unhurried appointments from first trims through to school cuts.',
+  },
 ];
 
 export function Home() {
@@ -116,38 +145,64 @@ export function Home() {
               >
                 Book Appointment
               </Link>
+              <a
+                href={GIFT_CARD_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 border border-[#C5A880] text-[#121212] px-7 py-4 text-xs uppercase tracking-widest font-medium hover:bg-[#C5A880] hover:text-[#F7F4F0] transition-colors"
+              >
+                <Gift size={14} className="text-[#C5A880]" />
+                <span>Buy Gift Card</span>
+                <ArrowUpRight size={14} />
+              </a>
             </div>
 
-            {/* Subtle Google Rating Proof */}
-            <div className="pt-3 flex items-center gap-3 text-xs font-mono text-[#121212]/65">
-              <div className="inline-flex items-center gap-1 text-[#C5A880]" aria-hidden="true">
-                {Array.from({ length: 5 }).map((_, idx) => (
-                  <Star key={idx} size={13} className="fill-[#C5A880] text-[#C5A880]" />
-                ))}
+            {/* Google Rating + Brands We Use Strip */}
+            <div className="pt-4 flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-8 border-t border-[#121212]/10">
+              <div className="flex items-center gap-3 text-xs font-mono text-[#121212]/65">
+                <div className="inline-flex items-center gap-1 text-[#C5A880]" aria-hidden="true">
+                  {Array.from({ length: 5 }).map((_, idx) => (
+                    <Star key={idx} size={13} className="fill-[#C5A880] text-[#C5A880]" />
+                  ))}
+                </div>
+                <span className="tracking-wide">
+                  <strong className="font-semibold text-[#121212]">4.8</strong> on Google from{' '}
+                  <strong className="font-semibold text-[#121212]">105</strong> reviews
+                </span>
               </div>
-              <span className="tracking-wide">
-                <strong className="font-semibold text-[#121212]">4.8</strong> on Google from{' '}
-                <strong className="font-semibold text-[#121212]">105</strong> local reviews
-              </span>
+
+              <div className="flex items-center gap-3">
+                <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#121212]/50">
+                  We use:
+                </span>
+                <div className="flex items-center gap-3">
+                  <div className="bg-[#EAE6DF]/75 border border-[#121212]/10 px-3.5 py-2 h-12 flex items-center justify-center">
+                    <img
+                      src={kaaralImg}
+                      alt="Kaaral hair and beauty products used in salon"
+                      className="h-8 w-auto max-w-[115px] object-contain mix-blend-multiply"
+                    />
+                  </div>
+                  <div className="bg-[#EAE6DF]/75 border border-[#121212]/10 px-3.5 py-2 h-12 flex items-center justify-center">
+                    <img
+                      src={kaesoImg}
+                      alt="Kaeso natural skin and beauty products used in salon"
+                      className="h-8 w-auto max-w-[115px] object-contain mix-blend-multiply"
+                    />
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
-          {/* Right Column: Salon Emblem */}
+          {/* Right Column: Salon Cover */}
           <div className="lg:col-span-5 space-y-4">
-            <div className="bg-[#EAE6DF]/65 border border-[#121212]/10 p-6 sm:p-8 flex items-center justify-center">
-              <div
-                className="w-full max-w-[320px] aspect-square overflow-hidden flex items-center justify-center"
-                style={{
-                  WebkitMaskImage:
-                    'radial-gradient(circle, rgba(0,0,0,1) 56%, rgba(0,0,0,0) 74%)',
-                  maskImage:
-                    'radial-gradient(circle, rgba(0,0,0,1) 56%, rgba(0,0,0,0) 74%)',
-                }}
-              >
+            <div className="bg-[#EAE6DF]/65 border border-[#121212]/10 p-5 sm:p-7 flex items-center justify-center">
+              <div className="w-full max-w-[380px] aspect-[4/3] overflow-hidden flex items-center justify-center">
                 <img
-                  src={teamBannerImg}
-                  alt="Perrett Neads Hair and Beauty Family Salon logo"
-                  className="w-full h-full object-contain mix-blend-multiply contrast-150 brightness-105 scale-105"
+                  src={coverImg}
+                  alt="Perrett Neads Hair and Beauty Salon Clevedon"
+                  className="w-full h-full object-contain mix-blend-multiply"
                 />
               </div>
             </div>
@@ -163,7 +218,7 @@ export function Home() {
                 <span className="text-[10px] uppercase tracking-widest text-[#121212]/50 block font-mono">
                   Ethos
                 </span>
-                <span className="font-serif text-lg block">Unhurried Care</span>
+                <span className="font-serif text-lg block">Family friendly focus with excellent hair and beauty services</span>
               </div>
             </div>
           </div>
@@ -303,7 +358,7 @@ export function Home() {
         </div>
       </section>
 
-      {/* Salon Ethos & Cover */}
+      {/* Salon Ethos & Emblem */}
       <section className="py-28 px-6 max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-6 space-y-6">
@@ -311,12 +366,12 @@ export function Home() {
               Our Salon
             </span>
             <h2 className="font-serif text-4xl md:text-5xl tracking-tight leading-tight">
-              A family hair &amp; beauty salon built on care.
+              A hair &amp; beauty salon built on care.
             </h2>
             <p className="text-[#121212]/80 font-light leading-relaxed">
-              Located in Clevedon, Perrett Neads brings together experienced hairdressing and Beauty by Eve treatments in a relaxed, welcoming space where condition and detail always come first.
+              Located in Clevedon, Perrett Neads brings together experienced hairdressing and Beauty treatments in a relaxed, welcoming space where condition and detail always come first.
             </p>
-            <div className="pt-2">
+            <div className="pt-2 flex flex-wrap items-center gap-6">
               <Link
                 to="/philosophy"
                 className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-medium text-[#121212] border-b border-[#121212]/30 pb-1 hover:border-[#121212] transition-colors"
@@ -324,6 +379,16 @@ export function Home() {
                 <span>Our Philosophy</span>
                 <ArrowUpRight size={14} />
               </Link>
+              <a
+                href={GIFT_CARD_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-medium text-[#121212] border-b border-[#C5A880] pb-1 hover:text-[#C5A880] transition-colors"
+              >
+                <Gift size={13} className="text-[#C5A880]" />
+                <span>Buy Gift Card</span>
+                <ArrowUpRight size={14} />
+              </a>
             </div>
 
             <div className="bg-[#121212] text-[#F7F4F0] p-8 md:p-10 relative overflow-hidden mt-6">
@@ -343,16 +408,63 @@ export function Home() {
           </div>
 
           <div className="lg:col-span-6 bg-[#EAE6DF]/60 border border-[#121212]/10 p-8 md:p-12 flex flex-col items-center justify-center text-center">
-            <div className="w-full max-w-sm aspect-[4/3] overflow-hidden flex items-center justify-center">
+            <div className="w-full max-w-[440px] aspect-square flex items-center justify-center">
               <img
-                src={coverImg}
-                alt="Perrett Neads Hair and Beauty Family Salon Clevedon"
+                src={teamBannerImg}
+                alt="Perrett Neads Hair and Beauty emblem"
                 className="w-full h-full object-contain mix-blend-multiply"
               />
             </div>
-            <span className="mt-4 text-[10px] uppercase tracking-[0.25em] font-mono text-[#121212]/55">
-              Clevedon · Hair &amp; Beauty Family Salon
+            <span className="mt-5 text-[10px] uppercase tracking-[0.25em] font-mono text-[#121212]/55">
+              Clevedon · Hair &amp; Beauty
             </span>
+          </div>
+        </div>
+
+        {/* Inside the Salon Gallery */}
+        <div className="mt-24 pt-16 border-t border-[#121212]/10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+            <div className="space-y-2">
+              <span className="text-[10px] uppercase tracking-[0.25em] text-[#C5A880] font-semibold font-mono block">
+                Inside the Salon
+              </span>
+              <h3 className="font-serif text-3xl md:text-4xl tracking-tight text-[#121212]">
+                Thoughtful details throughout.
+              </h3>
+            </div>
+
+            <Link
+              to="/services"
+              className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-medium text-[#121212] hover:text-[#C5A880] transition-colors shrink-0"
+            >
+              <span>Child Cuts From £20</span>
+              <ArrowUpRight size={14} />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {SALON_GALLERY.map((photo) => (
+              <figure
+                key={photo.tag}
+                className="bg-[#EAE6DF]/55 border border-[#121212]/10 overflow-hidden flex flex-col justify-between group"
+              >
+                <div className="aspect-[4/3] overflow-hidden bg-[#EAE6DF]">
+                  <img
+                    src={photo.src}
+                    alt={photo.alt}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  />
+                </div>
+                <figcaption className="p-5 space-y-1.5 border-t border-[#121212]/10 bg-[#F7F4F0]">
+                  <span className="text-[10px] uppercase tracking-[0.25em] text-[#C5A880] font-mono block">
+                    {photo.tag}
+                  </span>
+                  <p className="text-xs text-[#121212]/70 font-light leading-relaxed">
+                    {photo.caption}
+                  </p>
+                </figcaption>
+              </figure>
+            ))}
           </div>
         </div>
       </section>

@@ -126,12 +126,25 @@ export function Footer() {
             <h4 className="text-[10px] uppercase tracking-[0.25em] font-mono text-[#C5A880]">Studio Hours</h4>
             <div className="space-y-2.5 text-sm text-[#EAE6DF]/80 font-light">
               <p className="flex justify-between border-b border-white/5 pb-2">
-                <span>Tuesday – Friday</span>
-                <span className="font-mono text-xs">9:00am – 6:00pm</span>
+                <span>Tuesday</span>
+                <span className="font-mono text-xs">10:00am – 8:00pm</span>
               </p>
+                <p className="flex justify-between border-b border-white/5 pb-2">
+                <span>Wednesday</span>
+                <span className="font-mono text-xs">10:00am – 6:00pm</span>
+              </p>
+                <p className="flex justify-between border-b border-white/5 pb-2">
+                <span>Thursday</span>
+                <span className="font-mono text-xs">11:00am – 8:00pm</span>
+              </p>
+                <p className="flex justify-between border-b border-white/5 pb-2">
+                <span>Friday</span>
+                <span className="font-mono text-xs">10:00am – 6:00pm</span>
+              </p>
+            
               <p className="flex justify-between border-b border-white/5 pb-2">
                 <span>Saturday</span>
-                <span className="font-mono text-xs">9:00am – 4:00pm</span>
+                <span className="font-mono text-xs">10:00am – 4:00pm</span>
               </p>
               <p className="flex justify-between pb-2 text-[#C5A880]">
                 <span>Sun &amp; Mon</span>
