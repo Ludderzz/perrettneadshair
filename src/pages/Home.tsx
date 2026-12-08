@@ -444,13 +444,7 @@ export function Home() {
               </h3>
             </div>
 
-            <Link
-              to="/services"
-              className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-medium text-[#121212] hover:text-[#C5A880] transition-colors shrink-0"
-            >
-              <span>Child Cuts From £20</span>
-              <ArrowUpRight size={14} />
-            </Link>
+
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
