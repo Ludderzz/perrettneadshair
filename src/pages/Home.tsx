@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Scissors, ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Scissors, ArrowUpRight, ChevronLeft, ChevronRight, Star } from 'lucide-react';
 import coverImg from '../assets/perrettscover.jpeg';
 import teamBannerImg from '../assets/bgremovedlogo.png';
 
@@ -116,6 +116,19 @@ export function Home() {
               >
                 Book Appointment
               </Link>
+            </div>
+
+            {/* Subtle Google Rating Proof */}
+            <div className="pt-3 flex items-center gap-3 text-xs font-mono text-[#121212]/65">
+              <div className="inline-flex items-center gap-1 text-[#C5A880]" aria-hidden="true">
+                {Array.from({ length: 5 }).map((_, idx) => (
+                  <Star key={idx} size={13} className="fill-[#C5A880] text-[#C5A880]" />
+                ))}
+              </div>
+              <span className="tracking-wide">
+                <strong className="font-semibold text-[#121212]">4.8</strong> on Google from{' '}
+                <strong className="font-semibold text-[#121212]">105</strong> local reviews
+              </span>
             </div>
           </div>
 
@@ -318,13 +331,13 @@ export function Home() {
                 <Scissors size={200} className="stroke-[0.5]" />
               </div>
               <span className="text-[10px] uppercase tracking-[0.25em] text-[#C5A880] font-mono block mb-3">
-                Client Note
+                Client Note · 4.8★ (105 Google Reviews)
               </span>
               <blockquote className="font-serif text-xl md:text-2xl italic leading-snug mb-5 text-[#EAE6DF]">
                 "The most relaxed I've ever felt in a salon. The attention to detail with my colour, cut, and treatments is unmatched."
               </blockquote>
               <div className="text-xs uppercase tracking-widest text-[#C5A880] font-mono">
-                — Verified Client Review
+                — Verified Google Client Review
               </div>
             </div>
           </div>
