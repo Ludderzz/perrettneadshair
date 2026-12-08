@@ -75,7 +75,7 @@ export function ContactPage() {
           Contact &amp; Enquiries
         </h1>
         <p className="text-lg text-[#121212]/70 font-light leading-relaxed">
-          Send an email or message our Clevedon salon on Facebook Messenger for consultations and enquiries, or book your appointment online.
+          Send an email or message our Clevedon salon on Facebook Messenger for consultations and enquiries.
         </p>
       </div>
 

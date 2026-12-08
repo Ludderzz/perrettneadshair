@@ -2,6 +2,10 @@ import { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Search, X } from 'lucide-react';
 
+  const BOOKAPPOINT = 
+  'https://s-iq.co/BookingPortal/dist/?salonid=3ffc3edc-965a-4028-b9e9-78d0b9a7c07a&tab=book'
+
+
 type MainGroup = 'all' | 'hair' | 'beauty';
 
 type SubCategory =
@@ -406,13 +410,14 @@ export function ServicesPage() {
           </p>
         </div>
 
-        <Link
-          to="/contact"
-          className="inline-flex items-center justify-center gap-2 bg-[#121212] text-[#F7F4F0] px-7 py-3.5 text-xs uppercase tracking-[0.2em] font-medium hover:bg-[#C5A880] hover:text-[#121212] transition-colors shrink-0"
+      <a
+        href={BOOKAPPOINT}
+        target='_blank'
+        rel="noopener noreferrer"
+        className="border border-[#121212]/20 text-[#121212] px-8 py-4 text-xs uppercase tracking-widest font-medium hover:border-[#121212] transition-colors"
         >
-          <span>Book Appointment</span>
-          <ArrowUpRight size={14} />
-        </Link>
+        Book Appointment
+       </a>
       </div>
     </div>
   );

@@ -3,6 +3,9 @@ import { ArrowUpRight, Scissors } from 'lucide-react';
 import coverImg from '../assets/perrettscover.jpeg';
 import meetTheTeamImg from '../assets/meettheteam.jpg';
 
+  const BOOKAPPOINT = 
+  'https://s-iq.co/BookingPortal/dist/?salonid=3ffc3edc-965a-4028-b9e9-78d0b9a7c07a&tab=book'
+
 
 export function PhilosophyPage() {
   return (
@@ -130,12 +133,14 @@ export function PhilosophyPage() {
               <span>View Price List</span>
               <ArrowUpRight size={14} />
             </Link>
-            <Link
-              to="/contact"
-              className="border border-[#121212]/20 text-[#121212] px-8 py-4 text-xs uppercase tracking-widest font-medium hover:border-[#121212] transition-colors"
-            >
-              Book Appointment
-            </Link>
+             <a
+                href={BOOKAPPOINT}
+                target='_blank'
+                rel="noopener noreferrer"
+                className="border border-[#121212]/20 text-[#121212] px-8 py-4 text-xs uppercase tracking-widest font-medium hover:border-[#121212] transition-colors"
+              >
+                Book Appointment
+              </a>
           </div>
         </div>
       </div>
