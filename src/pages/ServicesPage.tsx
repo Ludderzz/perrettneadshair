@@ -1,6 +1,5 @@
 import { useState, useMemo } from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowUpRight, Search, X } from 'lucide-react';
+import { Search, X } from 'lucide-react';
 
   const BOOKAPPOINT = 
   'https://s-iq.co/BookingPortal/dist/?salonid=3ffc3edc-965a-4028-b9e9-78d0b9a7c07a&tab=book'
