@@ -112,10 +112,10 @@ export function Footer() {
             </p>
             <div className="pt-2">
               <a
-                href="mailto:hello@perrettneads.co.uk"
+                href="mailto:perrettneadshair@outlook.com"
                 className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#C5A880] border-b border-[#C5A880]/40 pb-1 hover:border-[#C5A880] transition-colors"
               >
-                <span>hello@perrettneads.co.uk</span>
+                <span>perrettneadshair@outlook.com</span>
                 <ArrowUpRight size={12} />
               </a>
             </div>
@@ -281,7 +281,7 @@ export function Footer() {
                     href="mailto:hello@perrettneads.co.uk"
                     className="text-[#121212] underline decoration-[#C5A880] underline-offset-2 font-normal"
                   >
-                    hello@perrettneads.co.uk
+                    perrettneadshair@outlook.com
                   </a>
                 </div>
               </aside>

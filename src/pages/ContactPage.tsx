@@ -130,10 +130,10 @@ export function ContactPage() {
               <div className="flex items-center gap-4">
                 <Mail size={18} className="text-[#C5A880] shrink-0" />
                 <a
-                  href="mailto:hello@perrettneads.co.uk"
+                  href="mailto:perrettneadshair@outlook.com"
                   className="text-xs font-mono hover:text-[#C5A880] transition-colors"
                 >
-                  hello@perrettneads.co.uk
+                  perrettneadshair@outlook.com
                 </a>
               </div>
 
