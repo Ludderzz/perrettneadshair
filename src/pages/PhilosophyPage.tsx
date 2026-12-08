@@ -3,14 +3,6 @@ import { ArrowUpRight, Scissors } from 'lucide-react';
 import coverImg from '../assets/perrettscover.jpeg';
 import meetTheTeamImg from '../assets/meettheteam.jpg';
 
-interface TeamMember {
-  id: string;
-  name: string;
-  role: string;
-  specialty: string;
-  bio: string;
-}
-
 
 export function PhilosophyPage() {
   return (
