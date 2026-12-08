@@ -2,8 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Scissors, ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import coverImg from '../assets/perrettscover.jpeg';
-import teamBannerImg from '../assets/team-banner-photoroom.png';
-
+import teamBannerImg from '../assets/team-banner-Photoroom.png';
 interface SalonSlide {
   title: string;
   price: string;
