@@ -2,7 +2,8 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Scissors, ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import coverImg from '../assets/perrettscover.jpeg';
-import teamBannerImg from '../assets/team-banner-Photoroom.png';
+import teamBannerImg from '../assets/bgremovedlogo.png';
+
 interface SalonSlide {
   title: string;
   price: string;
@@ -118,14 +119,24 @@ export function Home() {
             </div>
           </div>
 
-          {/* Right Column: Transparent Team Cutout */}
+          {/* Right Column: Salon Emblem */}
           <div className="lg:col-span-5 space-y-4">
-            <div className="aspect-[16/10] overflow-hidden flex items-end justify-center">
-              <img
-                src={teamBannerImg}
-                alt="The Perrett Neads Hair and Beauty team in Clevedon"
-                className="w-full h-full object-contain object-bottom block"
-              />
+            <div className="bg-[#EAE6DF]/65 border border-[#121212]/10 p-6 sm:p-8 flex items-center justify-center">
+              <div
+                className="w-full max-w-[320px] aspect-square overflow-hidden flex items-center justify-center"
+                style={{
+                  WebkitMaskImage:
+                    'radial-gradient(circle, rgba(0,0,0,1) 56%, rgba(0,0,0,0) 74%)',
+                  maskImage:
+                    'radial-gradient(circle, rgba(0,0,0,1) 56%, rgba(0,0,0,0) 74%)',
+                }}
+              >
+                <img
+                  src={teamBannerImg}
+                  alt="Perrett Neads Hair and Beauty Family Salon logo"
+                  className="w-full h-full object-contain mix-blend-multiply contrast-150 brightness-105 scale-105"
+                />
+              </div>
             </div>
 
             <div className="grid grid-cols-2 gap-4">
